@@ -1,8 +1,10 @@
 import { AuthService } from './auth.service';
 import type { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { RegisterBusinessDto } from './dto/register-business.dto';
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
+    register(dto: RegisterBusinessDto): Promise<any>;
     getMe(user: AuthenticatedUser): Promise<{
         id: string;
         authUserId: string;

@@ -34,6 +34,9 @@ let BusinessController = class BusinessController {
     async getMyBusiness(businessId) {
         return this.businessService.getMyBusiness(businessId);
     }
+    async getAnalytics(businessId) {
+        return this.businessService.getAnalytics(businessId);
+    }
     async update(businessId, dto) {
         return this.businessService.update(businessId, dto);
     }
@@ -65,6 +68,17 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], BusinessController.prototype, "getMyBusiness", null);
+__decorate([
+    (0, common_1.Get)('business/analytics'),
+    (0, common_1.UseGuards)(supabase_auth_guard_1.SupabaseAuthGuard, tenant_guard_1.TenantGuard),
+    (0, swagger_1.ApiBearerAuth)('JWT'),
+    (0, swagger_1.ApiOperation)({ summary: 'Get business analytics: peak client booking times, staff performance & revenue' }),
+    (0, swagger_1.ApiResponse)({ status: 200, description: 'Business analytics and peak hours heatmap' }),
+    __param(0, (0, current_user_decorator_1.CurrentUser)('businessId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], BusinessController.prototype, "getAnalytics", null);
 __decorate([
     (0, common_1.Patch)('business'),
     (0, common_1.UseGuards)(supabase_auth_guard_1.SupabaseAuthGuard, tenant_guard_1.TenantGuard, roles_guard_1.RolesGuard),

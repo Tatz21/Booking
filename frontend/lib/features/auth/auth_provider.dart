@@ -69,6 +69,46 @@ class AuthProvider with ChangeNotifier {
     return false;
   }
 
+  Future<bool> registerBusiness({
+    required String ownerName,
+    required String email,
+    required String businessName,
+    required String businessType,
+    String? phone,
+    String? slug,
+    String currency = 'INR',
+  }) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final response = await _apiClient.dio.post(
+        '/auth/register',
+        data: {
+          'ownerName': ownerName,
+          'email': email,
+          'businessName': businessName,
+          'businessType': businessType,
+          'phone': phone,
+          'slug': slug,
+          'currency': currency,
+        },
+      );
+
+      if (response.statusCode == 201 && response.data['success'] == true) {
+        final token = response.data['data']['token'] as String;
+        return await loginWithToken(token);
+      }
+    } catch (e) {
+      _errorMessage = e.toString();
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
   void switchBusiness(String businessId) {
     _activeBusinessId = businessId;
     _apiClient.setAuth(null, businessId: businessId);

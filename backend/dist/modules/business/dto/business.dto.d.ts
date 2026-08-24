@@ -8,6 +8,7 @@ export declare class CreateBusinessDto {
 }
 export declare class UpdateBusinessDto {
     name?: string;
+    slug?: string;
     businessType?: string;
     description?: string;
     timezone?: string;

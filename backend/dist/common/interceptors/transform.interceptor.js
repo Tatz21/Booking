@@ -9,20 +9,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.TransformInterceptor = void 0;
 const common_1 = require("@nestjs/common");
 const operators_1 = require("rxjs/operators");
-function sanitizeBigInt(data) {
+function sanitizeResponseData(data) {
     if (data === null || data === undefined) {
         return data;
     }
     if (typeof data === 'bigint') {
         return Number(data);
     }
+    if (data instanceof Date) {
+        return data.toISOString();
+    }
     if (Array.isArray(data)) {
-        return data.map(sanitizeBigInt);
+        return data.map(sanitizeResponseData);
     }
     if (typeof data === 'object') {
         const sanitized = {};
         for (const key of Object.keys(data)) {
-            sanitized[key] = sanitizeBigInt(data[key]);
+            sanitized[key] = sanitizeResponseData(data[key]);
         }
         return sanitized;
     }
@@ -31,7 +34,7 @@ function sanitizeBigInt(data) {
 let TransformInterceptor = class TransformInterceptor {
     intercept(context, next) {
         return next.handle().pipe((0, operators_1.map)((data) => {
-            const sanitized = sanitizeBigInt(data);
+            const sanitized = sanitizeResponseData(data);
             return {
                 success: true,
                 data: sanitized,

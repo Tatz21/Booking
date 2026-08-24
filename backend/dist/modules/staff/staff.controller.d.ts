@@ -6,16 +6,16 @@ export declare class StaffController {
     findAll(businessId: string): Promise<({
         staffServices: ({
             service: {
-                description: string | null;
-                name: string;
-                status: import(".prisma/client").$Enums.ServiceStatus;
                 id: string;
                 businessId: string;
+                description: string | null;
+                currency: string;
+                name: string;
+                status: import(".prisma/client").$Enums.ServiceStatus;
                 createdAt: Date;
                 updatedAt: Date;
                 durationMinutes: number;
                 priceMinor: bigint;
-                currency: string;
             };
         } & {
             createdAt: Date;
@@ -27,34 +27,34 @@ export declare class StaffController {
             createdAt: Date;
             updatedAt: Date;
             dayOfWeek: number;
-            staffId: string;
             startTime: string;
             endTime: string;
+            staffId: string;
         }[];
     } & {
-        name: string;
+        id: string;
         email: string | null;
         phone: string | null;
-        status: import(".prisma/client").$Enums.StaffStatus;
-        id: string;
         businessId: string;
-        userId: string | null;
+        name: string;
+        status: import(".prisma/client").$Enums.StaffStatus;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
     })[]>;
     findOne(businessId: string, id: string): Promise<{
         staffServices: ({
             service: {
-                description: string | null;
-                name: string;
-                status: import(".prisma/client").$Enums.ServiceStatus;
                 id: string;
                 businessId: string;
+                description: string | null;
+                currency: string;
+                name: string;
+                status: import(".prisma/client").$Enums.ServiceStatus;
                 createdAt: Date;
                 updatedAt: Date;
                 durationMinutes: number;
                 priceMinor: bigint;
-                currency: string;
             };
         } & {
             createdAt: Date;
@@ -66,43 +66,43 @@ export declare class StaffController {
             createdAt: Date;
             updatedAt: Date;
             dayOfWeek: number;
-            staffId: string;
             startTime: string;
             endTime: string;
+            staffId: string;
         }[];
         availabilityExceptions: {
-            type: import(".prisma/client").$Enums.ExceptionType;
             id: string;
             businessId: string;
+            type: import(".prisma/client").$Enums.ExceptionType;
             createdAt: Date;
-            date: Date;
-            staffId: string | null;
             startTime: string | null;
             endTime: string | null;
+            staffId: string | null;
+            date: Date;
             reason: string | null;
         }[];
     } & {
-        name: string;
+        id: string;
         email: string | null;
         phone: string | null;
-        status: import(".prisma/client").$Enums.StaffStatus;
-        id: string;
         businessId: string;
-        userId: string | null;
+        name: string;
+        status: import(".prisma/client").$Enums.StaffStatus;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
     }>;
     create(businessId: string, dto: CreateStaffDto): Promise<any>;
     update(businessId: string, id: string, dto: UpdateStaffDto): Promise<any>;
     deactivate(businessId: string, id: string): Promise<{
-        name: string;
+        id: string;
         email: string | null;
         phone: string | null;
-        status: import(".prisma/client").$Enums.StaffStatus;
-        id: string;
         businessId: string;
-        userId: string | null;
+        name: string;
+        status: import(".prisma/client").$Enums.StaffStatus;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
     }>;
 }

@@ -33,6 +33,15 @@ export class BusinessController {
     return this.businessService.getMyBusiness(businessId);
   }
 
+  @Get('business/analytics')
+  @UseGuards(SupabaseAuthGuard, TenantGuard)
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Get business analytics: peak client booking times, staff performance & revenue' })
+  @ApiResponse({ status: 200, description: 'Business analytics and peak hours heatmap' })
+  async getAnalytics(@CurrentUser('businessId') businessId: string) {
+    return this.businessService.getAnalytics(businessId);
+  }
+
   @Patch('business')
   @UseGuards(SupabaseAuthGuard, TenantGuard, RolesGuard)
   @Roles(MembershipRole.BUSINESS_OWNER, MembershipRole.PLATFORM_ADMIN)

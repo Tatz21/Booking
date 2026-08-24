@@ -5,74 +5,74 @@ export declare class AvailabilityController {
     constructor(availabilityService: AvailabilityService);
     getBusinessConfig(businessId: string): Promise<{
         businessHours: {
-            dayOfWeek: number;
-            startTime: string;
-            endTime: string;
             id: string;
             businessId: string;
             createdAt: Date;
             updatedAt: Date;
+            dayOfWeek: number;
+            startTime: string;
+            endTime: string;
         }[];
         exceptions: ({
             staff: {
                 id: string;
-                businessId: string;
-                createdAt: Date;
-                updatedAt: Date;
-                name: string;
-                userId: string | null;
                 email: string | null;
                 phone: string | null;
+                businessId: string;
+                name: string;
                 status: import(".prisma/client").$Enums.StaffStatus;
+                createdAt: Date;
+                updatedAt: Date;
+                userId: string | null;
             } | null;
         } & {
+            id: string;
+            businessId: string;
+            type: import(".prisma/client").$Enums.ExceptionType;
+            createdAt: Date;
             startTime: string | null;
             endTime: string | null;
-            type: import(".prisma/client").$Enums.ExceptionType;
             staffId: string | null;
             date: Date;
             reason: string | null;
-            id: string;
-            businessId: string;
-            createdAt: Date;
         })[];
         staffAvailability: {
             staffId: string;
             staffName: string;
             rules: {
+                id: string;
+                createdAt: Date;
+                updatedAt: Date;
                 dayOfWeek: number;
                 startTime: string;
                 endTime: string;
                 staffId: string;
-                id: string;
-                createdAt: Date;
-                updatedAt: Date;
             }[];
         }[];
     }>;
     setBusinessHours(businessId: string, dto: SetBusinessHoursDto): Promise<any>;
     setStaffRules(businessId: string, staffId: string, dto: SetStaffAvailabilityRulesDto): Promise<any>;
     createException(businessId: string, dto: CreateExceptionDto): Promise<{
+        id: string;
+        businessId: string;
+        type: import(".prisma/client").$Enums.ExceptionType;
+        createdAt: Date;
         startTime: string | null;
         endTime: string | null;
-        type: import(".prisma/client").$Enums.ExceptionType;
         staffId: string | null;
         date: Date;
         reason: string | null;
-        id: string;
-        businessId: string;
-        createdAt: Date;
     }>;
     deleteException(businessId: string, id: string): Promise<{
+        id: string;
+        businessId: string;
+        type: import(".prisma/client").$Enums.ExceptionType;
+        createdAt: Date;
         startTime: string | null;
         endTime: string | null;
-        type: import(".prisma/client").$Enums.ExceptionType;
         staffId: string | null;
         date: Date;
         reason: string | null;
-        id: string;
-        businessId: string;
-        createdAt: Date;
     }>;
     getPublicAvailability(slug: string, query: QueryPublicAvailabilityDto): Promise<{
         date: string;

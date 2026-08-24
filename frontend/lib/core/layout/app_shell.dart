@@ -22,7 +22,8 @@ class _AppShellState extends State<AppShell> {
     if (location.startsWith('/staff')) return 3;
     if (location.startsWith('/availability')) return 4;
     if (location.startsWith('/customers')) return 5;
-    if (location.startsWith('/notifications')) return 6;
+    if (location.startsWith('/analytics')) return 6;
+    if (location.startsWith('/notifications')) return 7;
     return 0;
   }
 
@@ -47,6 +48,9 @@ class _AppShellState extends State<AppShell> {
         context.go('/customers');
         break;
       case 6:
+        context.go('/analytics');
+        break;
+      case 7:
         context.go('/notifications');
         break;
     }
@@ -70,9 +74,9 @@ class _AppShellState extends State<AppShell> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard, color: AppTheme.plumAccent), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.calendar_today_outlined), selectedIcon: Icon(Icons.calendar_today, color: AppTheme.plumAccent), label: 'Bookings'),
+            NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights, color: AppTheme.plumAccent), label: 'Traffic'),
             NavigationDestination(icon: Icon(Icons.spa_outlined), selectedIcon: Icon(Icons.spa, color: AppTheme.plumAccent), label: 'Services'),
             NavigationDestination(icon: Icon(Icons.people_outline), selectedIcon: Icon(Icons.people, color: AppTheme.plumAccent), label: 'Staff'),
-            NavigationDestination(icon: Icon(Icons.access_time), selectedIcon: Icon(Icons.access_time_filled, color: AppTheme.plumAccent), label: 'Hours'),
           ],
         ),
       );
@@ -84,7 +88,7 @@ class _AppShellState extends State<AppShell> {
         children: [
           // Sidebar
           Container(
-            width: 250,
+            width: 260,
             decoration: const BoxDecoration(
               color: Colors.white,
               border: Border(right: BorderSide(color: Color(0xFFEBE9E4))),
@@ -115,9 +119,10 @@ class _AppShellState extends State<AppShell> {
                               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: AppTheme.charcoalText),
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const Text(
-                              'Appointment Manager',
-                              style: TextStyle(fontSize: 12, color: AppTheme.textMuted),
+                            Text(
+                              business?['businessType'] ?? 'Business Workspace',
+                              style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
@@ -135,11 +140,12 @@ class _AppShellState extends State<AppShell> {
                     children: [
                       _buildNavItem(icon: Icons.dashboard_outlined, activeIcon: Icons.dashboard, label: 'Dashboard', index: 0, isSelected: selectedIndex == 0),
                       _buildNavItem(icon: Icons.event_note_outlined, activeIcon: Icons.event_note, label: 'Appointments', index: 1, isSelected: selectedIndex == 1),
+                      _buildNavItem(icon: Icons.insights_outlined, activeIcon: Icons.insights, label: 'Traffic & Peak Times', index: 6, isSelected: selectedIndex == 6),
                       _buildNavItem(icon: Icons.spa_outlined, activeIcon: Icons.spa, label: 'Services Catalog', index: 2, isSelected: selectedIndex == 2),
                       _buildNavItem(icon: Icons.people_outline, activeIcon: Icons.people, label: 'Staff / Providers', index: 3, isSelected: selectedIndex == 3),
                       _buildNavItem(icon: Icons.access_time_outlined, activeIcon: Icons.access_time_filled, label: 'Availability & Hours', index: 4, isSelected: selectedIndex == 4),
                       _buildNavItem(icon: Icons.contacts_outlined, activeIcon: Icons.contacts, label: 'Customers Directory', index: 5, isSelected: selectedIndex == 5),
-                      _buildNavItem(icon: Icons.notifications_none_outlined, activeIcon: Icons.notifications, label: 'Notifications', index: 6, isSelected: selectedIndex == 6),
+                      _buildNavItem(icon: Icons.notifications_none_outlined, activeIcon: Icons.notifications, label: 'Notifications', index: 7, isSelected: selectedIndex == 7),
                     ],
                   ),
                 ),

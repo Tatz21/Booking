@@ -4,6 +4,7 @@ import '../../features/auth/login_screen.dart';
 import '../../features/business/business_setup_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/appointments/appointments_list_screen.dart';
+import '../../features/analytics/analytics_screen.dart';
 import '../../features/services/services_screen.dart';
 import '../../features/staff/staff_screen.dart';
 import '../../features/availability/availability_screen.dart';
@@ -44,6 +45,10 @@ GoRouter createRouter(bool isAuthenticated, bool hasBusiness) {
           GoRoute(
             path: '/appointments',
             builder: (context, state) => const AppointmentsListScreen(),
+          ),
+          GoRoute(
+            path: '/analytics',
+            builder: (context, state) => const AnalyticsScreen(),
           ),
           GoRoute(
             path: '/services',

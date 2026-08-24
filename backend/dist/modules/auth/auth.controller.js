@@ -18,16 +18,30 @@ const swagger_1 = require("@nestjs/swagger");
 const auth_service_1 = require("./auth.service");
 const current_user_decorator_1 = require("../../common/decorators/current-user.decorator");
 const supabase_auth_guard_1 = require("../../common/guards/supabase-auth.guard");
+const register_business_dto_1 = require("./dto/register-business.dto");
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
         this.authService = authService;
+    }
+    async register(dto) {
+        return this.authService.registerBusiness(dto);
     }
     async getMe(user) {
         return this.authService.getMe(user);
     }
 };
 exports.AuthController = AuthController;
+__decorate([
+    (0, common_1.Post)('register'),
+    (0, swagger_1.ApiOperation)({ summary: 'Register a new business workspace and owner account (Self-serve registration)' }),
+    (0, swagger_1.ApiResponse)({ status: 201, description: 'Business and owner account created successfully' }),
+    (0, swagger_1.ApiResponse)({ status: 409, description: 'Slug or business already exists' }),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [register_business_dto_1.RegisterBusinessDto]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "register", null);
 __decorate([
     (0, common_1.Get)('me'),
     (0, common_1.UseGuards)(supabase_auth_guard_1.SupabaseAuthGuard),

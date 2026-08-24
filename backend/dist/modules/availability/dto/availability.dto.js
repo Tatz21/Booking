@@ -21,20 +21,20 @@ class DayTimeWindowDto {
 }
 exports.DayTimeWindowDto = DayTimeWindowDto;
 __decorate([
-    ApiProperty({ example: 1, description: '0 = Sunday, 1 = Monday, ... 6 = Saturday' }),
+    (0, swagger_1.ApiProperty)({ example: 1, description: '0 = Sunday, 1 = Monday, ... 6 = Saturday' }),
     (0, class_validator_1.IsInt)(),
     (0, class_validator_1.Min)(0),
     (0, class_validator_1.Max)(6),
     __metadata("design:type", Number)
 ], DayTimeWindowDto.prototype, "dayOfWeek", void 0);
 __decorate([
-    ApiProperty({ example: '09:00', description: 'HH:mm format' }),
+    (0, swagger_1.ApiProperty)({ example: '09:00', description: 'HH:mm format' }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Matches)(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, { message: 'startTime must be in HH:mm format' }),
     __metadata("design:type", String)
 ], DayTimeWindowDto.prototype, "startTime", void 0);
 __decorate([
-    ApiProperty({ example: '18:00', description: 'HH:mm format' }),
+    (0, swagger_1.ApiProperty)({ example: '18:00', description: 'HH:mm format' }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.Matches)(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/, { message: 'endTime must be in HH:mm format' }),
     __metadata("design:type", String)
@@ -44,7 +44,7 @@ class SetBusinessHoursDto {
 }
 exports.SetBusinessHoursDto = SetBusinessHoursDto;
 __decorate([
-    ApiProperty({ type: [DayTimeWindowDto] }),
+    (0, swagger_1.ApiProperty)({ type: [DayTimeWindowDto] }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ValidateNested)({ each: true }),
     (0, class_transformer_1.Type)(() => DayTimeWindowDto),
@@ -55,7 +55,7 @@ class SetStaffAvailabilityRulesDto {
 }
 exports.SetStaffAvailabilityRulesDto = SetStaffAvailabilityRulesDto;
 __decorate([
-    ApiProperty({ type: [DayTimeWindowDto] }),
+    (0, swagger_1.ApiProperty)({ type: [DayTimeWindowDto] }),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ValidateNested)({ each: true }),
     (0, class_transformer_1.Type)(() => DayTimeWindowDto),
@@ -77,7 +77,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateExceptionDto.prototype, "staffId", void 0);
 __decorate([
-    ApiProperty({ example: '2026-09-15', description: 'YYYY-MM-DD' }),
+    (0, swagger_1.ApiProperty)({ example: '2026-09-15', description: 'YYYY-MM-DD' }),
     (0, class_validator_1.IsDateString)(),
     __metadata("design:type", String)
 ], CreateExceptionDto.prototype, "date", void 0);
@@ -96,7 +96,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateExceptionDto.prototype, "endTime", void 0);
 __decorate([
-    ApiProperty({ enum: client_1.ExceptionType, default: client_1.ExceptionType.BUSINESS_CLOSURE }),
+    (0, swagger_1.ApiProperty)({ enum: client_1.ExceptionType, default: client_1.ExceptionType.BUSINESS_CLOSURE }),
     (0, class_validator_1.IsEnum)(client_1.ExceptionType),
     __metadata("design:type", String)
 ], CreateExceptionDto.prototype, "type", void 0);
@@ -113,13 +113,13 @@ class QueryPublicAvailabilityDto {
 }
 exports.QueryPublicAvailabilityDto = QueryPublicAvailabilityDto;
 __decorate([
-    ApiProperty({ example: '2026-09-15', description: 'Date in YYYY-MM-DD' }),
+    (0, swagger_1.ApiProperty)({ example: '2026-09-15', description: 'Date in YYYY-MM-DD' }),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsDateString)(),
     __metadata("design:type", String)
 ], QueryPublicAvailabilityDto.prototype, "date", void 0);
 __decorate([
-    ApiProperty({ example: 'service-uuid' }),
+    (0, swagger_1.ApiProperty)({ example: 'service-uuid' }),
     (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsUUID)('all'),
     __metadata("design:type", String)

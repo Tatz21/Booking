@@ -187,7 +187,8 @@ class _PublicBookingScreenState extends State<PublicBookingScreen> {
     // Confirmation Screen (Stitch Serene Design)
     if (_confirmedAppointment != null) {
       final appt = _confirmedAppointment!;
-      final startAt = DateTime.parse(appt['startAt']).toLocal();
+      final rawStart = appt['startAt'];
+      final startAt = rawStart is String ? (DateTime.tryParse(rawStart) ?? DateTime.now()).toLocal() : DateTime.now();
       final price = ((appt['priceMinor'] ?? 0) as num) / 100;
 
       return Scaffold(

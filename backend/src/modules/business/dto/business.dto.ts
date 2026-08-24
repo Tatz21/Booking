@@ -47,6 +47,12 @@ export class UpdateBusinessDto {
   @Length(2, 150)
   name?: string;
 
+  @ApiPropertyOptional({ example: 'luxe-grooming-studio' })
+  @IsOptional()
+  @IsString()
+  @Length(2, 150)
+  slug?: string;
+
   @ApiPropertyOptional({ example: 'Barber & Spa' })
   @IsOptional()
   @IsString()

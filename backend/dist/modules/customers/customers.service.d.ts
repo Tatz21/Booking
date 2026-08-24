@@ -12,10 +12,10 @@ export declare class CustomersService {
             id: string;
             email: string | null;
             phone: string | null;
+            businessId: string;
+            name: string;
             createdAt: Date;
             updatedAt: Date;
-            name: string;
-            businessId: string;
         })[];
         meta: {
             total: number;
@@ -36,15 +36,15 @@ export declare class CustomersService {
             };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            status: import(".prisma/client").$Enums.AppointmentStatus;
             businessId: string;
             currency: string;
+            status: import(".prisma/client").$Enums.AppointmentStatus;
+            createdAt: Date;
+            updatedAt: Date;
             priceMinor: bigint;
+            customerId: string;
             staffId: string;
             serviceId: string;
-            customerId: string;
             startAt: Date;
             endAt: Date;
             paymentStatus: import(".prisma/client").$Enums.PaymentStatus;
@@ -54,9 +54,9 @@ export declare class CustomersService {
         id: string;
         email: string | null;
         phone: string | null;
+        businessId: string;
+        name: string;
         createdAt: Date;
         updatedAt: Date;
-        name: string;
-        businessId: string;
     }>;
 }

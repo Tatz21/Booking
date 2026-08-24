@@ -1,12 +1,14 @@
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import { RegisterBusinessDto } from './dto/register-business.dto';
 export declare class AuthService {
     private readonly configService;
     private readonly prisma;
     private readonly logger;
     private supabase;
     constructor(configService: ConfigService, prisma: PrismaService);
+    registerBusiness(dto: RegisterBusinessDto): Promise<any>;
     validateToken(token: string, requestedBusinessId?: string): Promise<AuthenticatedUser>;
     getMe(user: AuthenticatedUser): Promise<{
         id: string;

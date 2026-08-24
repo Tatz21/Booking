@@ -17,10 +17,10 @@ export declare class NotificationsService {
     constructor(configService: ConfigService, prisma: PrismaService);
     sendEmail(payload: SendEmailPayload): Promise<{
         id: string;
-        createdAt: Date;
-        status: import(".prisma/client").$Enums.NotificationStatus;
         businessId: string;
         type: import(".prisma/client").$Enums.NotificationType;
+        status: import(".prisma/client").$Enums.NotificationStatus;
+        createdAt: Date;
         appointmentId: string;
         recipient: string;
         channel: import(".prisma/client").$Enums.NotificationChannel;
@@ -29,10 +29,10 @@ export declare class NotificationsService {
     }>;
     sendBookingConfirmation(appointmentId: string): Promise<{
         id: string;
-        createdAt: Date;
-        status: import(".prisma/client").$Enums.NotificationStatus;
         businessId: string;
         type: import(".prisma/client").$Enums.NotificationType;
+        status: import(".prisma/client").$Enums.NotificationStatus;
+        createdAt: Date;
         appointmentId: string;
         recipient: string;
         channel: import(".prisma/client").$Enums.NotificationChannel;

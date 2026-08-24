@@ -14,15 +14,15 @@ export declare class AdminService {
             };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            status: import(".prisma/client").$Enums.BusinessStatus;
-            name: string;
+            description: string | null;
             slug: string;
             businessType: string;
-            description: string | null;
-            timezone: string;
             currency: string;
+            timezone: string;
+            name: string;
+            status: import(".prisma/client").$Enums.BusinessStatus;
+            createdAt: Date;
+            updatedAt: Date;
         })[];
         meta: {
             total: number;
@@ -36,17 +36,17 @@ export declare class AdminService {
             memberships: ({
                 business: {
                     id: string;
-                    name: string;
                     slug: string;
+                    name: string;
                 };
             } & {
                 id: string;
+                businessId: string;
+                role: import(".prisma/client").$Enums.MembershipRole;
+                status: import(".prisma/client").$Enums.MembershipStatus;
                 createdAt: Date;
                 updatedAt: Date;
-                status: import(".prisma/client").$Enums.MembershipStatus;
-                businessId: string;
                 userId: string;
-                role: import(".prisma/client").$Enums.MembershipRole;
             })[];
         } & {
             id: string;
@@ -67,8 +67,8 @@ export declare class AdminService {
         items: ({
             business: {
                 id: string;
-                name: string;
                 slug: string;
+                name: string;
             };
             staff: {
                 id: string;
@@ -85,15 +85,15 @@ export declare class AdminService {
             };
         } & {
             id: string;
-            createdAt: Date;
-            updatedAt: Date;
-            status: import(".prisma/client").$Enums.AppointmentStatus;
             businessId: string;
             currency: string;
+            status: import(".prisma/client").$Enums.AppointmentStatus;
+            createdAt: Date;
+            updatedAt: Date;
             priceMinor: bigint;
+            customerId: string;
             staffId: string;
             serviceId: string;
-            customerId: string;
             startAt: Date;
             endAt: Date;
             paymentStatus: import(".prisma/client").$Enums.PaymentStatus;
@@ -108,14 +108,14 @@ export declare class AdminService {
     }>;
     updateBusinessStatus(id: string, status: BusinessStatus): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.BusinessStatus;
-        name: string;
+        description: string | null;
         slug: string;
         businessType: string;
-        description: string | null;
-        timezone: string;
         currency: string;
+        timezone: string;
+        name: string;
+        status: import(".prisma/client").$Enums.BusinessStatus;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
 }

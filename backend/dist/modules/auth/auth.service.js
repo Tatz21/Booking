@@ -49,6 +49,7 @@ const config_1 = require("@nestjs/config");
 const supabase_js_1 = require("@supabase/supabase-js");
 const jwt = __importStar(require("jsonwebtoken"));
 const prisma_service_1 = require("../../prisma/prisma.service");
+const client_1 = require("@prisma/client");
 let AuthService = AuthService_1 = class AuthService {
     configService;
     prisma;
@@ -62,6 +63,116 @@ let AuthService = AuthService_1 = class AuthService {
         if (supabaseUrl && supabaseKey && !supabaseUrl.includes('placeholder') && !supabaseUrl.includes('your-project')) {
             this.supabase = (0, supabase_js_1.createClient)(supabaseUrl, supabaseKey);
         }
+    }
+    async registerBusiness(dto) {
+        const slug = dto.slug
+            ? dto.slug.toLowerCase().trim()
+            : dto.businessName
+                .toLowerCase()
+                .trim()
+                .replaceAll(/[^a-z0-9\s-]/g, '')
+                .replaceAll(/\s+/g, '-');
+        const existing = await this.prisma.business.findUnique({
+            where: { slug },
+        });
+        if (existing) {
+            throw new common_1.ConflictException(`A business with slug "${slug}" already exists. Please choose a different name or slug.`);
+        }
+        const authUserId = `user-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+        return this.prisma.$transaction(async (tx) => {
+            const user = await tx.user.create({
+                data: {
+                    authUserId,
+                    email: dto.email,
+                    phone: dto.phone,
+                },
+            });
+            const business = await tx.business.create({
+                data: {
+                    name: dto.businessName,
+                    slug,
+                    businessType: dto.businessType || 'Barber / Salon / Studio',
+                    currency: dto.currency || 'INR',
+                    timezone: dto.timezone || 'Asia/Kolkata',
+                    status: 'ACTIVE',
+                },
+            });
+            const membership = await tx.businessMembership.create({
+                data: {
+                    businessId: business.id,
+                    userId: user.id,
+                    role: client_1.MembershipRole.BUSINESS_OWNER,
+                    status: 'ACTIVE',
+                },
+            });
+            const staff = await tx.staff.create({
+                data: {
+                    businessId: business.id,
+                    name: dto.ownerName,
+                    email: dto.email,
+                    phone: dto.phone,
+                    status: client_1.StaffStatus.ACTIVE,
+                },
+            });
+            const hoursData = [];
+            for (let day = 1; day <= 6; day++) {
+                hoursData.push({
+                    businessId: business.id,
+                    dayOfWeek: day,
+                    startTime: '09:00',
+                    endTime: '18:00',
+                });
+            }
+            await tx.businessHours.createMany({ data: hoursData });
+            const srv1 = await tx.service.create({
+                data: {
+                    businessId: business.id,
+                    name: 'Standard Appointment / Session',
+                    description: 'Standard booking consultation or core service session.',
+                    durationMinutes: 30,
+                    priceMinor: BigInt(50000),
+                    currency: dto.currency || 'INR',
+                    status: 'ACTIVE',
+                },
+            });
+            const srv2 = await tx.service.create({
+                data: {
+                    businessId: business.id,
+                    name: 'Premium / Extended Session',
+                    description: 'Comprehensive extended session with full consultation and customized treatment.',
+                    durationMinutes: 60,
+                    priceMinor: BigInt(100000),
+                    currency: dto.currency || 'INR',
+                    status: 'ACTIVE',
+                },
+            });
+            await tx.staffService.createMany({
+                data: [
+                    { staffId: staff.id, serviceId: srv1.id },
+                    { staffId: staff.id, serviceId: srv2.id },
+                ],
+            });
+            return {
+                token: authUserId,
+                user: {
+                    id: user.id,
+                    authUserId: user.authUserId,
+                    email: user.email,
+                    phone: user.phone,
+                },
+                business: {
+                    id: business.id,
+                    name: business.name,
+                    slug: business.slug,
+                    businessType: business.businessType,
+                    currency: business.currency,
+                },
+                membership: {
+                    id: membership.id,
+                    role: membership.role,
+                },
+            };
+        });
     }
     async validateToken(token, requestedBusinessId) {
         let authUserId;

@@ -66,6 +66,7 @@ __decorate([
 ], CreateBusinessDto.prototype, "currency", void 0);
 class UpdateBusinessDto {
     name;
+    slug;
     businessType;
     description;
     timezone;
@@ -79,6 +80,13 @@ __decorate([
     (0, class_validator_1.Length)(2, 150),
     __metadata("design:type", String)
 ], UpdateBusinessDto.prototype, "name", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ example: 'luxe-grooming-studio' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.Length)(2, 150),
+    __metadata("design:type", String)
+], UpdateBusinessDto.prototype, "slug", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ example: 'Barber & Spa' }),
     (0, class_validator_1.IsOptional)(),

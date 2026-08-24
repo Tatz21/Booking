@@ -7,8 +7,8 @@ export declare class ServicesService {
         staffServices: ({
             staff: {
                 id: string;
-                status: import(".prisma/client").$Enums.StaffStatus;
                 name: string;
+                status: import(".prisma/client").$Enums.StaffStatus;
             };
         } & {
             createdAt: Date;
@@ -17,13 +17,13 @@ export declare class ServicesService {
         })[];
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.ServiceStatus;
-        name: string;
         businessId: string;
         description: string | null;
         currency: string;
+        name: string;
+        status: import(".prisma/client").$Enums.ServiceStatus;
+        createdAt: Date;
+        updatedAt: Date;
         durationMinutes: number;
         priceMinor: bigint;
     })[]>;
@@ -31,8 +31,8 @@ export declare class ServicesService {
         staffServices: ({
             staff: {
                 id: string;
-                status: import(".prisma/client").$Enums.StaffStatus;
                 name: string;
+                status: import(".prisma/client").$Enums.StaffStatus;
             };
         } & {
             createdAt: Date;
@@ -41,49 +41,49 @@ export declare class ServicesService {
         })[];
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.ServiceStatus;
-        name: string;
         businessId: string;
         description: string | null;
         currency: string;
+        name: string;
+        status: import(".prisma/client").$Enums.ServiceStatus;
+        createdAt: Date;
+        updatedAt: Date;
         durationMinutes: number;
         priceMinor: bigint;
     }>;
     create(businessId: string, dto: CreateServiceDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.ServiceStatus;
-        name: string;
         businessId: string;
         description: string | null;
         currency: string;
+        name: string;
+        status: import(".prisma/client").$Enums.ServiceStatus;
+        createdAt: Date;
+        updatedAt: Date;
         durationMinutes: number;
         priceMinor: bigint;
     }>;
     update(businessId: string, id: string, dto: UpdateServiceDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.ServiceStatus;
-        name: string;
         businessId: string;
         description: string | null;
         currency: string;
+        name: string;
+        status: import(".prisma/client").$Enums.ServiceStatus;
+        createdAt: Date;
+        updatedAt: Date;
         durationMinutes: number;
         priceMinor: bigint;
     }>;
     deactivate(businessId: string, id: string): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.ServiceStatus;
-        name: string;
         businessId: string;
         description: string | null;
         currency: string;
+        name: string;
+        status: import(".prisma/client").$Enums.ServiceStatus;
+        createdAt: Date;
+        updatedAt: Date;
         durationMinutes: number;
         priceMinor: bigint;
     }>;

@@ -124,7 +124,8 @@ class _AppointmentsListScreenState extends State<AppointmentsListScreen> with Si
       separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (ctx, idx) {
         final appt = filtered[idx];
-        final startAt = DateTime.parse(appt['startAt']).toLocal();
+        final rawStart = appt['startAt'];
+        final startAt = rawStart is String ? (DateTime.tryParse(rawStart) ?? DateTime.now()).toLocal() : DateTime.now();
         final status = appt['status'] ?? 'CONFIRMED';
         final price = ((appt['priceMinor'] ?? 0) as num) / 100;
 

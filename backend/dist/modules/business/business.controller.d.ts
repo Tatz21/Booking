@@ -8,9 +8,9 @@ export declare class BusinessController {
     getMyBusiness(businessId: string): Promise<{
         businessHours: {
             id: string;
+            businessId: string;
             createdAt: Date;
             updatedAt: Date;
-            businessId: string;
             dayOfWeek: number;
             startTime: string;
             endTime: string;
@@ -23,56 +23,85 @@ export declare class BusinessController {
         };
     } & {
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.BusinessStatus;
-        name: string;
+        description: string | null;
         slug: string;
         businessType: string;
-        description: string | null;
-        timezone: string;
         currency: string;
+        timezone: string;
+        name: string;
+        status: import(".prisma/client").$Enums.BusinessStatus;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    getAnalytics(businessId: string): Promise<{
+        kpis: {
+            totalBookings: number;
+            confirmedCount: number;
+            completedCount: number;
+            cancelledCount: number;
+            totalRevenue: number;
+            totalClients: number;
+        };
+        peakHours: {
+            timeSlot: string;
+            clientCount: number;
+            percentage: number;
+        }[];
+        staffPerformance: {
+            name: string;
+            clients: number;
+            revenueMinor: number;
+        }[];
+        topServices: {
+            name: string;
+            bookings: number;
+            revenueMinor: number;
+        }[];
     }>;
     update(businessId: string, dto: UpdateBusinessDto): Promise<{
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        status: import(".prisma/client").$Enums.BusinessStatus;
-        name: string;
+        description: string | null;
         slug: string;
         businessType: string;
-        description: string | null;
-        timezone: string;
         currency: string;
+        timezone: string;
+        name: string;
+        status: import(".prisma/client").$Enums.BusinessStatus;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     getPublicBySlug(slug: string): Promise<{
         services: {
-            id: string;
-            name: string;
-            description: string | null;
-            durationMinutes: number;
-            priceMinor: bigint;
-            currency: string;
-            staff: {
-                id: string;
-                name: string;
-            }[];
+            id: any;
+            name: any;
+            description: any;
+            durationMinutes: any;
+            priceMinor: any;
+            currency: any;
+            staff: any;
         }[];
         staff: {
             id: string;
             name: string;
         }[];
         businessHours: {
+            id: string;
+            businessId: string;
+            createdAt: Date;
+            updatedAt: Date;
             dayOfWeek: number;
             startTime: string;
             endTime: string;
         }[];
         id: string;
-        name: string;
+        description: string | null;
         slug: string;
         businessType: string;
-        description: string | null;
-        timezone: string;
         currency: string;
+        timezone: string;
+        name: string;
+        status: import(".prisma/client").$Enums.BusinessStatus;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
 }
